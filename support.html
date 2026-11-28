@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Find Main Mailler support resources and access webmail.">
+  <title>Support — Main Mailler</title><link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css"><script src="assets/site.js" defer></script>
+</head>
+<body data-page="support">
+  <header id="site-header" class="site-header"></header>
+  <main id="main">
+    <section class="page-hero"><div class="container">
+      <p class="eyebrow">Customer support</p><h1>How can we help?</h1>
+      <p class="lead">Browse common questions or access your mailbox. A support email address and request service have not yet been confirmed for this website.</p>
+    </div></section>
+    <section class="section"><div class="container split">
+      <div>
+        <h2>Support request</h2>
+        <div class="callout"><strong>Form connection required</strong><p>This form is a front-end template only. It does not send or store your information. Do not enter a password or other sensitive information. A verified support contact or service must be added before using it.</p></div>
+        <form class="mt-2" data-static-form>
+          <div class="form-grid">
+            <div class="field"><label for="support-name">Name</label><input id="support-name" name="name" autocomplete="name" required></div>
+            <div class="field"><label for="support-email">Email address</label><input id="support-email" name="email" type="email" autocomplete="email" required></div>
+            <div class="field field-full"><label for="support-subject">Subject</label><input id="support-subject" name="subject" required></div>
+            <div class="field field-full"><label for="support-category">Issue category</label><select id="support-category" name="category" required><option value="">Choose a category</option><option>Sign-in or mailbox access</option><option>Domain or account setup</option><option>Webmail issue</option><option>Other question</option></select></div>
+            <div class="field field-full"><label for="support-message">Message</label><textarea id="support-message" name="message" required></textarea></div>
+          </div>
+          <button class="button" type="submit">Submit request</button>
+          <p class="notice" data-form-notice aria-live="polite"></p>
+        </form>
+      </div>
+      <aside>
+        <article class="card"><h2>Helpful links</h2><p><a href="faq.html">Browse frequently asked questions</a></p><p><a href="contact.html">Contact information</a></p><p><a href="https://webmail.mainmailler.com/webmail/">Open customer webmail</a></p></article>
+        <p class="form-note">Support contact details: <strong>to be confirmed before publication.</strong></p>
+      </aside>
+    </div></section>
+  </main>
+  <footer id="site-footer" class="site-footer"></footer>
+</body>
+</html>
