@@ -16,34 +16,94 @@
     header.innerHTML = `
       <a class="skip-link" href="#main">Skip to content</a>
       <div class="container nav-wrap">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation">
+          <span class="hamburger" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span class="sr-only">Open navigation</span>
+        </button>
         <a class="brand" href="index.html" aria-label="Main Mailler home">
           <img src="assets/logo.svg" alt="" width="42" height="42">
           <span>Main Mailler</span>
         </a>
-        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
-          <span class="toggle-label">Menu</span>
-        </button>
         <nav class="nav-links" id="primary-navigation" aria-label="Main navigation">
+          <div class="drawer-header">
+            <a class="brand" href="index.html" aria-label="Main Mailler home">
+              <img src="assets/logo.svg" alt="" width="42" height="42">
+              <span>Main Mailler</span>
+            </a>
+            <button class="drawer-close" type="button" aria-label="Close navigation">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <path d="m6 6 12 12M18 6 6 18"></path>
+              </svg>
+            </button>
+          </div>
           ${links}
           <a class="button" href="https://webmail.mainmailler.com/webmail/">Access Webmail</a>
         </nav>
-      </div>`;
+      </div>
+      <button class="nav-backdrop" type="button" aria-label="Close navigation" tabindex="-1" hidden></button>`;
     const toggle = header.querySelector(".nav-toggle");
     const nav = header.querySelector(".nav-links");
+    const closeButton = header.querySelector(".drawer-close");
+    const backdrop = header.querySelector(".nav-backdrop");
+    const closeNavigation = (restoreFocus = true) => {
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.setAttribute("aria-label", "Open navigation");
+      toggle.querySelector(".sr-only").textContent = "Open navigation";
+      nav.classList.remove("is-open");
+      backdrop.hidden = true;
+      document.body.classList.remove("nav-open");
+      if (restoreFocus) toggle.focus();
+    };
     toggle.addEventListener("click", () => {
-      const open = toggle.getAttribute("aria-expanded") !== "true";
-      toggle.setAttribute("aria-expanded", String(open));
-      nav.classList.toggle("is-open", open);
-      toggle.querySelector(".toggle-label").textContent = open ? "Close" : "Menu";
+      if (toggle.getAttribute("aria-expanded") === "true") {
+        closeNavigation();
+        return;
+      }
+      toggle.setAttribute("aria-expanded", "true");
+      toggle.setAttribute("aria-label", "Close navigation");
+      toggle.querySelector(".sr-only").textContent = "Close navigation";
+      nav.classList.add("is-open");
+      backdrop.hidden = false;
+      document.body.classList.add("nav-open");
+      closeButton.focus();
+    });
+    closeButton.addEventListener("click", () => closeNavigation());
+    backdrop.addEventListener("click", () => closeNavigation());
+    nav.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => closeNavigation(false));
     });
     header.addEventListener("keydown", event => {
+      if (toggle.getAttribute("aria-expanded") !== "true") return;
       if (event.key === "Escape") {
-        toggle.setAttribute("aria-expanded", "false");
-        nav.classList.remove("is-open");
-        toggle.querySelector(".toggle-label").textContent = "Menu";
-        toggle.focus();
+        closeNavigation();
+        return;
+      }
+      if (event.key === "Tab") {
+        const focusable = [...nav.querySelectorAll("a, button")];
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
       }
     });
+    window.matchMedia("(min-width: 901px)").addEventListener("change", event => {
+      if (event.matches && toggle.getAttribute("aria-expanded") === "true") closeNavigation(false);
+    });
+    let scrollStopTimer;
+    window.addEventListener("scroll", () => {
+      window.clearTimeout(scrollStopTimer);
+      if (toggle.getAttribute("aria-expanded") === "true" || window.scrollY <= 0) {
+        header.classList.remove("is-scrolling");
+        return;
+      }
+      header.classList.add("is-scrolling");
+      scrollStopTimer = window.setTimeout(() => header.classList.remove("is-scrolling"), 180);
+    }, { passive: true });
   }
 
   const footer = document.querySelector("#site-footer");
