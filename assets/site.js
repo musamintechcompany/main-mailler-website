@@ -81,7 +81,7 @@
         </div>
         <div class="footer-bottom">
           <p>© ${new Date().getFullYear()} Main Mailler. All rights reserved.</p>
-          <p>Independent email platform built around Mailu and Roundcube.</p>
+          <p>Professional email hosting for clear, confident business communication.</p>
         </div>
       </div>`;
   }

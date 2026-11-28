@@ -1,6 +1,6 @@
 # Main Mailler Website
 
-The official static website for Main Mailler, an independent email hosting platform built around Mailu and Roundcube.
+The official static website for Main Mailler, an independent professional email hosting and webmail service.
 
 ## Technology
 
